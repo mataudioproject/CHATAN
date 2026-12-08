@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAT CHAT</title>
+
+<style>
+:root {
+    --bg: #080808;
+    --panel: #101010;
+    --panel2: #181818;
+    --border: #292929;
+    --blue: #087cff;
+    --text: #ffffff;
+    --muted: #858585;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* MAIN APP */
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 340px;
+    min-width: 280px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+}
+
+.header {
+    height: 65px;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    color: var(--blue);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.icon-button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #303030;
+    border-radius: 8px;
+    color: white;
+    background: var(--panel2);
+    font-size: 21px;
+}
+
+.icon-button:hover {
+    background: var(--blue);
+}
+
+.search {
+    margin: 15px;
+    padding: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    padding: 0 15px 12px;
+}
+
+.tab {
+    flex: 1;
+    padding: 9px;
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    color: var(--muted);
+    border-radius: 7px;
+}
+
+.tab.active {
+    background: var(--blue);
+    color: white;
+}
+
+.chat-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 35px 15px;
+    font-size: 13px;
+}
+
+.account {
+    padding: 15px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.account strong {
+    color: white;
+}
+
+.logout {
+    margin-top: 8px;
+    padding: 8px 12px;
+    background: #202020;
+    border: 1px solid #333;
+    border-radius: 7px;
+    color: white;
+}
+
+/* CHAT AREA */
+
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.chat-header {
+    height: 65px;
+    padding: 0 22px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--blue);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+.chat-info {
+    flex: 1;
+}
+
+.chat-info h3 {
+    font-size: 15px;
+}
+
+.chat-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.welcome {
+    margin: auto;
+    text-align: center;
+    color: #555;
+}
+
+.welcome h2 {
+    color: var(--blue);
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 13px;
+}
+
+/* AUTH SCREEN */
+
+.auth-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.auth-logo {
+    text-align: center;
+    color: var(--blue);
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.auth-sub {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.auth-card h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.field {
+    margin-bottom: 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 7px;
+}
+
+.field input {
+    width: 100%;
+    padding: 13px;
+    background: var(--bg);
+    border: 1px solid #303030;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.field input:focus {
+    border-color: var(--blue);
+}
+
+.primary {
+    width: 100%;
+    padding: 13px;
+    background: var(--blue);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.primary:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.switch {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.switch button {
+    background: none;
+    border: none;
+    color: var(--blue);
+}
+
+.notice {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #777;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.status {
+    font-size: 12px;
+    color: #aaa;
+    min-height: 18px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+@media(max-width:650px) {
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .chat-area {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="header">
+            <div class="logo">MAT CHAT</div>
+            <button class="icon-button" title="Buat chat">+</button>
+        </div>
+
+        <input
+            class="search"
+            placeholder="Cari chat atau MAT ID..."
+            disabled
+        >
+
+        <div class="tabs">
+            <button class="tab active">Semua</button>
+            <button class="tab">Pribadi</button>
+            <button class="tab">Grup</button>
+        </div>
+
+        <div class="chat-list">
+            <div class="empty">
+                Belum ada percakapan
+            </div>
+        </div>
+
+        <div class="account" id="accountInfo">
+            Belum login
+        </div>
+
+    </aside>
+
+    <main class="chat-area">
+
+        <div class="chat-header">
+            <div class="avatar">M</div>
+
+            <div class="chat-info">
+                <h3>MAT CHAT</h3>
+                <p>Selamat datang</p>
+            </div>
+        </div>
+
+        <div class="messages">
+            <div class="welcome">
+                <h2>MAT CHAT</h2>
+                <p>Pilih percakapan untuk mulai mengobrol.</p>
+            </div>
+        </div>
+
+    </main>
+
+</div>
+
+<!-- AUTHENTICATION -->
+
+<div class="auth-screen" id="authScreen">
+
+    <div class="auth-card">
+
+        <div class="auth-logo">MAT CHAT</div>
+
+        <div class="auth-sub">
+            Messaging Platform by MAT Audio Project
+        </div>
+
+        <h2 id="formTitle">Masuk ke akun</h2>
+
+        <form id="authForm">
+
+            <div class="field" id="usernameField" hidden>
+                <label>Username</label>
+                <input
+                    id="username"
+                    type="text"
+                    minlength="3"
+                    maxlength="20"
+                    placeholder="Contoh: rahmat_khoiri"
+                >
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input
+                    id="email"
+                    type="email"
+                    required
+                    placeholder="Masukkan email"
+                >
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    minlength="6"
+                    required
+                    placeholder="Masukkan password"
+                >
+            </div>
+
+            <button
+                class="primary"
+                id="submitButton"
+                type="submit"
+            >
+                Masuk
+            </button>
+
+        </form>
+
+        <div class="status" id="status"></div>
+
+        <div class="switch">
+            <span id="switchText">Belum punya akun?</span>
+            <button id="switchMode" type="button">Daftar</button>
+        </div>
+
+        <div class="notice">
+            Daftar menggunakan email dan password.
+            Tidak membutuhkan nomor telepon.
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FIREBASE JAVASCRIPT -->
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged,
+    signOut
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    set,
+    get,
+    runTransaction
+}
+from "https://www.gstatic.com/firebasejs/11.10.0/firebase-database.js";
+
+/* FIREBASE CONFIG */
+
+const firebaseConfig = {
+    apiKey: "AIzaSyApSA7O_DTkoGvhoZM_88KwOcPaC7pgjKo",
+    authDomain: "mat-chat-41c42.firebaseapp.com",
+    databaseURL: "https://mat-chat-41c42-default-rtdb.firebaseio.com",
+    projectId: "mat-chat-41c42",
+    storageBucket: "mat-chat-41c42.firebasestorage.app",
+    messagingSenderId: "918472590350",
+    appId: "1:918472590350:web:a39ae1e6ddcf299917685f"
+};
+
+/* INITIALIZE */
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+/* ELEMENTS */
+
+const authScreen = document.getElementById("authScreen");
+const authForm = document.getElementById("authForm");
+const usernameField = document.getElementById("usernameField");
+const usernameInput = document.getElementById("username");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const statusBox = document.getElementById("status");
+const submitButton = document.getElementById("submitButton");
+const formTitle = document.getElementById("formTitle");
+const switchMode = document.getElementById("switchMode");
+const switchText = document.getElementById("switchText");
+const accountInfo = document.getElementById("accountInfo");
+
+let isRegister = false;
+
+/* SWITCH LOGIN / REGISTER */
+
+switchMode.addEventListener("click", () => {
+
+    isRegister = !isRegister;
+
+    usernameField.hidden = !isRegister;
+    usernameInput.required = isRegister;
+
+    formTitle.textContent = isRegister
+        ? "Buat akun MAT CHAT"
+        : "Masuk ke akun";
+
+    submitButton.textContent = isRegister
+        ? "Daftar"
+        : "Masuk";
+
+    switchText.textContent = isRegister
+        ? "Sudah punya akun?"
+        : "Belum punya akun?";
+
+    switchMode.textContent = isRegister
+        ? "Masuk"
+        : "Daftar";
+
+    statusBox.textContent = "";
+
+});
+
+/* GENERATE MAT ID */
+
+function generateMatId() {
+
+    const number = Math.floor(
+        100000 + Math.random() * 900000
+    );
+
+    return "MAT-" + number;
+
+}
+
+/* REGISTER */
+
+async function registerUser() {
+
+    const username = usernameInput.value.trim();
+    const usernameKey = username.toLowerCase();
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
+        throw new Error(
+            "Username harus 3-20 karakter, huruf, angka, dan underscore."
+        );
+    }
+
+    const credential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password
+    );
+
+    const uid = credential.user.uid;
+    const usernameRef = ref(db, "usernames/" + usernameKey);
+
+    const usernameResult = await runTransaction(
+        usernameRef,
+        current => current === null ? uid : undefined
+    );
+
+    if (!usernameResult.committed) {
+        await credential.user.delete();
+        throw new Error("Username sudah digunakan.");
+    }
+
+    let matId = null;
+    let matIdRef = null;
+
+    try {
+
+        for (let attempt = 0; attempt < 10; attempt++) {
+
+            const candidate = generateMatId();
+            const candidateRef = ref(db, "matIds/" + candidate);
+
+            const result = await runTransaction(
+                candidateRef,
+                current => current === null ? uid : undefined
+            );
+
+            if (result.committed) {
+                matId = candidate;
+                matIdRef = candidateRef;
+                break;
+            }
+
+        }
+
+        if (!matId) {
+            throw new Error("Gagal membuat MAT ID. Coba lagi.");
+        }
+
+        await set(ref(db, "users/" + uid), {
+            uid: uid,
+            username: username,
+            usernameKey: usernameKey,
+            matId: matId,
+            email: email,
+            createdAt: Date.now()
+        });
+
+    } catch (error) {
+
+        await set(usernameRef, null);
+
+        if (matIdRef) {
+            await set(matIdRef, null);
+        }
+
+        await credential.user.delete();
+
+        throw error;
+
+    }
+
+}
+
+/* LOGIN */
+
+async function loginUser() {
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    await signInWithEmailAndPassword(
+        auth,
+        email,
+        password
+    );
+
+}
+
+/* SUBMIT */
+
+authForm.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    submitButton.disabled = true;
+    statusBox.textContent = "Menghubungkan ke Firebase...";
+
+    try {
+
+        if (isRegister) {
+            await registerUser();
+        } else {
+            await loginUser();
+        }
+
+    } catch (error) {
+
+        statusBox.textContent = translateError(error);
+
+    } finally {
+
+        submitButton.disabled = false;
+
+    }
+
+});
+
+/* ERROR MESSAGE */
+
+function translateError(error) {
+
+    const errors = {
+
+        "auth/email-already-in-use":
+            "Email sudah terdaftar.",
+
+        "auth/invalid-email":
+            "Format email tidak valid.",
+
+        "auth/weak-password":
+            "Password minimal 6 karakter.",
+
+        "auth/invalid-credential":
+            "Email atau password salah.",
+
+        "auth/network-request-failed":
+            "Koneksi internet bermasalah.",
+
+        "auth/too-many-requests":
+            "Terlalu banyak percobaan. Coba lagi nanti.",
+
+        "PERMISSION_DENIED":
+            "Akses database ditolak. Periksa Rules."
+
+    };
+
+    return errors[error.code] || error.message || "Terjadi kesalahan.";
+
+}
+
+/* AUTH STATE */
+
+onAuthStateChanged(auth, async user => {
+
+    if (!user) {
+
+        authScreen.style.display = "flex";
+        accountInfo.textContent = "Belum login";
+
+        return;
+
+    }
+
+    authScreen.style.display = "none";
+    accountInfo.textContent = "Memuat profil...";
+
+    try {
+
+        const snapshot = await get(
+            ref(db, "users/" + user.uid)
+        );
+
+        if (!snapshot.exists()) {
+
+            accountInfo.textContent =
+                "Profil akun belum ditemukan.";
+
+            return;
+
+        }
+
+        const profile = snapshot.val();
+
+        accountInfo.innerHTML = `
+            <strong>${escapeHTML(profile.username)}</strong><br>
+            ${escapeHTML(profile.matId)}<br>
+            ${escapeHTML(profile.email)}<br>
+            <button class="logout" id="logoutButton">
+                Keluar
+            </button>
+        `;
+
+        document.getElementById("logoutButton")
+            .addEventListener("click", async () => {
+
+                await signOut(auth);
+
+            });
+
+    } catch (error) {
+
+        accountInfo.textContent =
+            "Gagal memuat profil: " + error.message;
+
+    }
+
+});
+
+/* ESCAPE HTML */
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    })[char]);
+
+}
+
+</script>
+
+</body>
+</html>
